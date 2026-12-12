@@ -1,3 +1,4 @@
+
 :root {
   --am-shell-bg: #f8f7f5;
   --am-shell-paper: #ffffff;
@@ -25,6 +26,8 @@
   -webkit-font-smoothing: antialiased;
 }
 
+/* SIDEBAR */
+
 .am-sidebar {
   position: fixed;
   z-index: 50;
@@ -45,6 +48,7 @@
   justify-content: space-between;
   gap: 8px;
   padding: 0 7px 22px;
+  min-height: 61px;
 }
 
 .am-brand {
@@ -55,16 +59,29 @@
   color: inherit;
   text-decoration: none;
 }
+
+/* SIDEBAR LOGO */
+.am-sidebar .am-sidebar-top .am-brand {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  flex-shrink: 0;
+}
+
 .am-sidebar .am-sidebar-top .am-brand img {
   display: block !important;
-  width: 39px !important;
-  height: 39px !important;
-  min-width: 39px;
-  min-height: 39px;
-  flex: 0 0 39px !important;
-  object-fit: contain;
+  width: 42px !important;
+  height: 42px !important;
+  min-width: 42px !important;
+  min-height: 42px !important;
+  max-width: 42px !important;
+  max-height: 42px !important;
+  flex: 0 0 42px !important;
+  object-fit: contain !important;
+  object-position: center;
   opacity: 1 !important;
   visibility: visible !important;
+  border-radius: 12px;
 }
 
 .am-brand-wordmark {
@@ -97,6 +114,8 @@
   color: var(--am-shell-purple);
   background: #faf8ff;
 }
+
+/* NAVIGATION */
 
 .am-sidebar-scroll {
   min-height: 0;
@@ -158,6 +177,8 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+/* SIDEBAR BOTTOM */
 
 .am-sidebar-bottom {
   flex: 0 0 auto;
@@ -264,12 +285,16 @@
   letter-spacing: 1px;
 }
 
+/* MAIN COLUMN */
+
 .am-main-column {
   min-width: 0;
   min-height: 100vh;
   margin-left: var(--am-shell-sidebar);
   transition: margin-left 180ms ease;
 }
+
+/* TOPBAR */
 
 .am-topbar {
   position: sticky;
@@ -337,6 +362,8 @@
   border-color: #d9cdef;
   color: var(--am-shell-purple);
 }
+
+/* PROFILE MENU */
 
 .am-profile-menu-wrap {
   position: relative;
@@ -443,6 +470,8 @@
   color: var(--am-shell-purple);
 }
 
+/* MOBILE CONTROLS */
+
 .am-mobile-menu {
   display: none;
   place-items: center;
@@ -458,6 +487,8 @@
 .am-mobile-backdrop {
   display: none;
 }
+
+/* CONTENT */
 
 .am-workspace-content {
   min-width: 0;
@@ -500,6 +531,8 @@
   line-height: 1;
 }
 
+/* COLLAPSED SIDEBAR */
+
 .am-workspace.is-collapsed .am-sidebar {
   width: var(--am-shell-sidebar-small);
 }
@@ -526,6 +559,12 @@
   justify-content: center;
 }
 
+.am-workspace.is-collapsed .am-sidebar .am-sidebar-top .am-brand img {
+  width: 42px !important;
+  height: 42px !important;
+  flex: 0 0 42px !important;
+}
+
 .am-workspace.is-collapsed .am-sidebar-scroll {
   overflow: visible;
 }
@@ -544,6 +583,8 @@
   justify-content: center;
   padding-inline: 0;
 }
+
+/* TABLET AND MOBILE */
 
 @media (max-width: 900px) {
   .am-sidebar {
