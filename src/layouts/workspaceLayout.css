@@ -55,12 +55,16 @@
   color: inherit;
   text-decoration: none;
 }
-
-.am-brand img {
-  width: 39px;
-  height: 39px;
-  flex: 0 0 39px;
+.am-sidebar .am-sidebar-top .am-brand img {
+  display: block !important;
+  width: 39px !important;
+  height: 39px !important;
+  min-width: 39px;
+  min-height: 39px;
+  flex: 0 0 39px !important;
   object-fit: contain;
+  opacity: 1 !important;
+  visibility: visible !important;
 }
 
 .am-brand-wordmark {
