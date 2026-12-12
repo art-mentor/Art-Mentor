@@ -1,0 +1,243 @@
+
+.community-preview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(35px, 6vw, 75px);
+  width: 100%;
+  max-width: var(--am-content-width);
+  margin: 0 auto;
+  padding: clamp(76px, 9vw, 115px) var(--am-page-gutter);
+}
+
+.community-content {
+  max-width: 600px;
+}
+
+.community-content .section-eyebrow {
+  margin-bottom: 16px;
+}
+
+.community-content h2 {
+  margin: 0 0 22px;
+  color: var(--am-ink);
+  font-size: clamp(2.45rem, 4.5vw, 3.65rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.065em;
+}
+
+.community-content h2 span {
+  display: block;
+  color: var(--am-purple);
+}
+
+.community-description {
+  max-width: 550px;
+  margin: 0 0 24px;
+  color: var(--am-muted);
+  font-size: 1.02rem;
+  line-height: 1.85;
+}
+
+.community-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+  padding: 10px 14px;
+  border: 1px solid #e8dff7;
+  border-radius: 999px;
+  background: #faf7ff;
+  color: #716582;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--am-purple);
+}
+
+.community-button {
+  display: inline-flex;
+  min-height: 50px;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 22px;
+  border: 1px solid var(--am-purple);
+  border-radius: 13px;
+  background: var(--am-purple);
+  color: white;
+  font-size: 0.94rem;
+  font-weight: 750;
+  cursor: pointer;
+  transition:
+    transform 180ms ease,
+    background 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.community-button:hover {
+  transform: translateY(-2px);
+  background: var(--am-purple-dark);
+  box-shadow: 0 10px 24px rgba(128, 89, 232, 0.2);
+}
+
+.community-visual {
+  position: relative;
+  display: grid;
+  width: 100%;
+  max-width: 470px;
+  aspect-ratio: 1;
+  margin: 0 auto;
+  place-items: center;
+}
+
+.community-center {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  width: 115px;
+  height: 115px;
+  place-items: center;
+  border: 7px solid white;
+  border-radius: 35px;
+  background: linear-gradient(135deg, #8261ff, #b17af5);
+  color: white;
+  font-size: 2.9rem;
+  box-shadow: 0 15px 40px rgba(128, 89, 232, 0.22);
+}
+
+.community-orbit {
+  position: absolute;
+  border: 1px dashed rgba(128, 89, 232, 0.25);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.orbit-one {
+  width: 62%;
+  height: 62%;
+}
+
+.orbit-two {
+  width: 94%;
+  height: 94%;
+}
+
+.community-card {
+  position: absolute;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 72%;
+  padding: 13px 15px;
+  border: 1px solid #ebe4f6;
+  border-radius: 15px;
+  background: white;
+  box-shadow: 0 12px 32px rgba(64, 42, 105, 0.1);
+}
+
+.community-card span {
+  display: grid;
+  width: 35px;
+  height: 35px;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 11px;
+  background: var(--am-purple-soft);
+  color: var(--am-purple-dark);
+  font-size: 1.2rem;
+}
+
+.community-card p {
+  margin: 0;
+  color: #4c435b;
+  font-size: 0.8rem;
+  font-weight: 750;
+  line-height: 1.45;
+}
+
+.card-one {
+  top: 10%;
+  left: 0;
+}
+
+.card-two {
+  top: 43%;
+  right: -2%;
+}
+
+.card-three {
+  bottom: 8%;
+  left: 8%;
+}
+
+@media (max-width: 900px) {
+  .community-preview {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    max-width: 760px;
+  }
+
+  .community-content {
+    max-width: 680px;
+  }
+
+  .community-visual {
+    width: min(100%, 430px);
+  }
+}
+
+@media (max-width: 500px) {
+  .community-preview {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  .community-content h2 {
+    font-size: 2.4rem;
+  }
+
+  .community-status {
+    align-items: flex-start;
+    border-radius: 15px;
+  }
+
+  .community-visual {
+    width: 100%;
+  }
+
+  .community-center {
+    width: 85px;
+    height: 85px;
+    border-radius: 27px;
+    font-size: 2.2rem;
+  }
+
+  .community-card {
+    gap: 7px;
+    padding: 9px;
+  }
+
+  .community-card span {
+    width: 29px;
+    height: 29px;
+  }
+
+  .community-card p {
+    font-size: 0.69rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .community-card {
+    animation: none;
+  }
+}

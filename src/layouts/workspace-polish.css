@@ -1,0 +1,49 @@
+.workspace-polished {
+  --workspace-card-shadow: 0 8px 28px rgb(57 39 79 / 4%);
+}
+
+.workspace-polished button {
+  font-family: inherit;
+}
+
+.workspace-polished button:focus-visible,
+.workspace-polished a:focus-visible,
+.workspace-polished input:focus-visible {
+  outline: 3px solid rgb(128 100 199 / 28%);
+  outline-offset: 3px;
+}
+
+.workspace-polished .workspace-brand:hover .workspace-brand-name {
+  color: var(--am-purple-dark);
+}
+
+.workspace-polished .workspace-logo-image {
+  border-radius: 11px;
+}
+
+.workspace-polished .workspace-collapse-button:hover,
+.workspace-polished .workspace-header-icon:hover {
+  color: var(--am-purple-dark);
+  background: var(--am-lavender);
+}
+
+.workspace-polished .workspace-sidebar-profile:hover {
+  border-color: #ded3ef;
+  background: #fdfcff;
+}
+
+.workspace-polished .workspace-command-results button:active,
+.workspace-polished .workspace-nav-link:active {
+  transform: scale(.99);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workspace-polished *,
+  .workspace-polished *::before,
+  .workspace-polished *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

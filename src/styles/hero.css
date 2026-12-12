@@ -1,0 +1,499 @@
+
+.am-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  align-items: center;
+  gap: clamp(30px, 5vw, 76px);
+  width: min(1160px, calc(100% - 64px));
+  min-height: 610px;
+  margin: 0 auto;
+  padding: 70px 0 86px;
+}
+
+.am-hero-copy {
+  position: relative;
+  z-index: 2;
+}
+
+.am-hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 13px;
+  border: 1px solid #eee6fa;
+  border-radius: 100px;
+  background: #fbf8ff;
+  color: #69558e;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.kicker-sparkle {
+  color: #805ee1;
+  font-size: 15px;
+}
+
+.am-hero h1 {
+  margin: 25px 0 22px;
+  color: #2b243b;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(42px, 5.3vw, 67px);
+  font-weight: 800;
+  letter-spacing: -0.07em;
+  line-height: 1.08;
+}
+
+.am-hero h1 span {
+  color: #7a59d7;
+}
+
+.am-hero-description {
+  max-width: 520px;
+  margin-bottom: 28px;
+  color: #777083;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.am-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.am-primary-button,
+.am-secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 49px;
+  padding: 0 19px;
+  border-radius: 13px;
+  font-size: 12px;
+  font-weight: 700;
+  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.am-primary-button {
+  border: 1px solid #7150cb;
+  background: #7858d9;
+  box-shadow: 0 8px 18px rgba(104, 73, 192, 0.18);
+  color: white;
+}
+
+.am-primary-button:hover {
+  transform: translateY(-2px);
+  background: #6345bf;
+  box-shadow: 0 12px 22px rgba(104, 73, 192, 0.24);
+}
+
+.am-primary-button span,
+.am-secondary-button span {
+  font-size: 16px;
+}
+
+.am-secondary-button {
+  border: 1px solid #e9e2f1;
+  background: #fff;
+  color: #51485f;
+}
+
+.am-secondary-button:hover {
+  transform: translateY(-2px);
+  background: #faf7ff;
+}
+
+.am-hero-reassurance {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.reassurance-icon {
+  display: grid;
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border-radius: 50%;
+  background: #f1ebff;
+  color: #7654d0;
+}
+
+.am-hero-reassurance p {
+  margin: 0;
+  color: #8a8295;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.am-hero-reassurance strong {
+  color: #645a74;
+  font-weight: 700;
+}
+
+.am-hero-visual {
+  position: relative;
+  display: grid;
+  min-height: 480px;
+  place-items: center;
+  isolation: isolate;
+}
+
+.hero-orbit {
+  position: absolute;
+  z-index: -1;
+  border: 1px solid #eee5fb;
+  border-radius: 50%;
+}
+
+.orbit-one {
+  width: 430px;
+  height: 430px;
+  transform: rotate(-18deg) scaleY(0.78);
+}
+
+.orbit-two {
+  width: 360px;
+  height: 360px;
+  border-color: #f3eaf9;
+  transform: rotate(27deg) scaleY(0.8);
+}
+
+.hero-art-paper {
+  position: relative;
+  width: min(340px, 75%);
+  padding: 18px;
+  border: 1px solid #ece4f0;
+  border-radius: 8px;
+  background: #fffaf5;
+  box-shadow: 0 26px 70px rgba(69, 47, 99, 0.15);
+  transform: rotate(-3deg);
+}
+
+.paper-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #9b8e9f;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.paper-dot {
+  color: #8a68df;
+  font-size: 18px;
+}
+
+.still-life-art {
+  position: relative;
+  height: 270px;
+  margin-top: 14px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: linear-gradient(155deg, #f8e7d7 0%, #f9dcd7 55%, #e8dff7 100%);
+}
+
+.art-sun {
+  position: absolute;
+  top: 28px;
+  right: 30px;
+  width: 73px;
+  height: 73px;
+  border-radius: 50%;
+  background: #f6bc9e;
+  opacity: 0.85;
+}
+
+.art-table {
+  position: absolute;
+  right: -15px;
+  bottom: 36px;
+  left: -15px;
+  height: 66px;
+  background: #c58e85;
+  transform: rotate(-5deg);
+}
+
+.art-vase {
+  position: absolute;
+  z-index: 2;
+  bottom: 77px;
+  border: 2px solid rgba(105, 67, 98, 0.22);
+}
+
+.vase-back {
+  left: 52px;
+  width: 66px;
+  height: 103px;
+  border-radius: 40% 40% 18% 18%;
+  background: #b3a4d7;
+  transform: rotate(-5deg);
+}
+
+.vase-front {
+  left: 132px;
+  width: 78px;
+  height: 132px;
+  border-radius: 42% 42% 22% 22%;
+  background: #7b6ba8;
+  transform: rotate(4deg);
+}
+
+.art-leaf {
+  position: absolute;
+  z-index: 3;
+  width: 37px;
+  height: 69px;
+  border: 2px solid rgba(81, 99, 76, 0.2);
+  border-radius: 100% 0 100% 0;
+  background: #b6c1a3;
+  transform-origin: bottom center;
+}
+
+.leaf-one {
+  bottom: 203px;
+  left: 157px;
+  transform: rotate(-29deg);
+}
+
+.leaf-two {
+  bottom: 193px;
+  left: 186px;
+  background: #879d82;
+  transform: rotate(35deg) scale(0.9);
+}
+
+.art-pencil {
+  position: absolute;
+  z-index: 4;
+  bottom: 15px;
+  width: 7px;
+  height: 100px;
+  border-radius: 2px;
+  background: #e4b35d;
+  box-shadow: inset 2px 0 rgba(255, 255, 255, 0.4);
+}
+
+.pencil-one {
+  right: 34px;
+  transform: rotate(18deg);
+}
+
+.pencil-two {
+  right: 52px;
+  height: 82px;
+  background: #8170b5;
+  transform: rotate(27deg);
+}
+
+.paper-caption {
+  padding: 16px 2px 4px;
+}
+
+.paper-caption > span {
+  color: #9c8c9f;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+}
+
+.paper-caption p {
+  margin: 7px 0 0;
+  color: #43364e;
+  font-family: "Manrope", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.hero-floating-note {
+  position: absolute;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 13px 15px;
+  border: 1px solid rgba(235, 228, 245, 0.95);
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 12px 32px rgba(58, 41, 83, 0.1);
+  animation: am-float 5s ease-in-out infinite;
+}
+
+.hero-note-top {
+  top: 57px;
+  right: -8px;
+}
+
+.hero-note-bottom {
+  bottom: 52px;
+  left: -15px;
+  animation-delay: -2.3s;
+}
+
+.floating-note-icon {
+  display: grid;
+  flex: 0 0 auto;
+  width: 33px;
+  height: 33px;
+  place-items: center;
+  border-radius: 11px;
+  background: #fff0e8;
+  color: #a66e54;
+}
+
+.note-lilac {
+  background: #f0eaff;
+  color: #7654d0;
+}
+
+.hero-floating-note strong,
+.hero-floating-note span:not(.floating-note-icon) {
+  display: block;
+}
+
+.hero-floating-note strong {
+  margin-bottom: 4px;
+  color: #44384f;
+  font-size: 11px;
+}
+
+.hero-floating-note div span {
+  color: #8b8294;
+  font-size: 10px;
+}
+
+.hero-decoration {
+  position: absolute;
+  color: #a18ae5;
+}
+
+.decoration-one {
+  top: 30px;
+  left: 34px;
+  font-size: 27px;
+}
+
+.decoration-two {
+  right: 38px;
+  bottom: 20px;
+  font-size: 52px;
+}
+
+@keyframes am-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+@media (max-width: 900px) {
+  .am-hero {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    width: min(720px, calc(100% - 44px));
+    padding-top: 62px;
+  }
+
+  .am-hero-copy {
+    max-width: 660px;
+  }
+
+  .am-hero-visual {
+    min-height: 480px;
+  }
+
+  .hero-note-top {
+    right: 4%;
+  }
+
+  .hero-note-bottom {
+    left: 4%;
+  }
+}
+
+@media (max-width: 520px) {
+  .am-hero {
+    width: calc(100% - 36px);
+    padding-top: 42px;
+    padding-bottom: 48px;
+  }
+
+  .am-hero-kicker {
+    font-size: 10px;
+  }
+
+  .am-hero h1 {
+    margin-top: 22px;
+    font-size: clamp(40px, 12vw, 55px);
+  }
+
+  .am-hero-description {
+    font-size: 14px;
+  }
+
+  .am-hero-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .am-primary-button,
+  .am-secondary-button {
+    width: 100%;
+  }
+
+  .am-hero-visual {
+    min-height: 410px;
+  }
+
+  .hero-art-paper {
+    width: min(290px, 78%);
+    padding: 14px;
+  }
+
+  .still-life-art {
+    height: 225px;
+  }
+
+  .hero-orbit.orbit-one {
+    width: 340px;
+    height: 340px;
+  }
+
+  .hero-orbit.orbit-two {
+    width: 290px;
+    height: 290px;
+  }
+
+  .hero-floating-note {
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .hero-note-top {
+    top: 22px;
+    right: -2px;
+  }
+
+  .hero-note-bottom {
+    bottom: 19px;
+    left: -2px;
+  }
+
+  .hero-floating-note strong {
+    font-size: 10px;
+  }
+
+  .hero-floating-note div span {
+    font-size: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-floating-note {
+    animation: none;
+  }
+}

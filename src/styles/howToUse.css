@@ -1,0 +1,277 @@
+/* ==========================================
+   ART MENTOR — HOW TO USE / STUDIO GUIDE
+========================================== */
+
+.htu-page {
+  --htu-ink: #221c33;
+  --htu-muted: #6c647d;
+  --htu-line: #e6dff2;
+  --htu-line-strong: #cfc2e8;
+  --htu-surface: #ffffff;
+  --htu-tint: #f6f3fc;
+  --htu-plum: #6f4bc0;
+  --htu-plum-dark: #5736a3;
+  --htu-plum-soft: #ede6fb;
+
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 6px 0 56px;
+  color: var(--htu-ink);
+}
+
+.htu-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--htu-plum);
+}
+
+.htu-eyebrow::before {
+  content: "";
+  width: 14px;
+  height: 2px;
+  border-radius: 99px;
+  background: var(--htu-plum);
+}
+
+/* ==========================================
+   HERO & WORKFLOW LOOP
+========================================== */
+
+.htu-hero {
+  padding: 26px 28px;
+  border: 1px solid var(--htu-line);
+  border-radius: 20px;
+  background: linear-gradient(125deg, #f3eefc 0%, #fcfbfe 65%, #ffffff 100%);
+  box-shadow: 0 8px 24px rgba(52, 34, 92, 0.04);
+}
+
+.htu-hero h1 {
+  margin: 10px 0 8px;
+  font-family: Manrope, inherit;
+  font-size: clamp(28px, 3.3vw, 38px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.htu-hero h1 span {
+  color: var(--htu-plum);
+}
+
+.htu-hero > p {
+  max-width: 60ch;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--htu-muted);
+}
+
+.htu-workflow-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.htu-workflow-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--htu-line);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.htu-workflow-num {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: var(--htu-plum-soft);
+  color: var(--htu-plum-dark);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.htu-workflow-card strong {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--htu-ink);
+}
+
+.htu-workflow-card p {
+  margin: 3px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--htu-muted);
+}
+
+/* ==========================================
+   FEATURE CARDS GRID
+========================================== */
+
+.htu-section {
+  margin-top: 28px;
+}
+
+.htu-section-head {
+  margin-bottom: 16px;
+}
+
+.htu-section-head h2 {
+  margin: 6px 0 0;
+  font-family: Manrope, inherit;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.htu-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.htu-feature-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px;
+  border: 1px solid var(--htu-line);
+  border-radius: 18px;
+  background: var(--htu-surface);
+  box-shadow: 0 5px 18px rgba(45, 32, 66, 0.03);
+  transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+.htu-feature-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--htu-line-strong);
+  box-shadow: 0 10px 24px rgba(58, 40, 96, 0.06);
+}
+
+.htu-pill {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--htu-tint);
+  border: 1px solid var(--htu-line);
+  color: var(--htu-plum);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.htu-card-top h3 {
+  margin: 10px 0 6px;
+  font-family: Manrope, inherit;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--htu-ink);
+}
+
+.htu-when {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--htu-muted);
+}
+
+.htu-steps-list {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 7px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #3d3452;
+}
+
+.htu-action-btn {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 9px 16px;
+  border: 1px solid var(--htu-plum);
+  border-radius: 11px;
+  background: var(--htu-plum);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+.htu-action-btn:hover {
+  background: var(--htu-plum-dark);
+  transform: translateY(-1px);
+}
+
+/* ==========================================
+   TIPS BOX
+========================================== */
+
+.htu-tips-box {
+  margin-top: 24px;
+  padding: 22px 24px;
+  border: 1px solid var(--htu-line-strong);
+  border-radius: 18px;
+  background: linear-gradient(120deg, #f5f0fd 0%, #ffffff 100%);
+}
+
+.htu-tips-box h2 {
+  margin: 6px 0 12px;
+  font-family: Manrope, inherit;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.htu-tips-list {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--htu-muted);
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 860px) {
+  .htu-workflow-grid,
+  .htu-cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .htu-action-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 560px) {
+  .htu-hero,
+  .htu-feature-card,
+  .htu-tips-box {
+    padding: 18px;
+    border-radius: 16px;
+  }
+}

@@ -1,0 +1,402 @@
+/* =========================
+   ASSESSMENT UPLOAD
+========================= */
+
+.assessment-upload-page {
+  min-height: 100vh;
+
+  padding: 55px 20px 70px;
+
+  background: #faf9f7;
+
+  color: #222;
+}
+
+
+/* =========================
+   CONTAINER
+========================= */
+
+.assessment-upload-container {
+  width: min(760px, 100%);
+
+  margin: 0 auto;
+
+  text-align: center;
+}
+
+
+/* =========================
+   BACK BUTTON
+========================= */
+
+.upload-back {
+  display: block;
+
+  margin-bottom: 45px;
+
+  padding: 0;
+
+  border: none;
+
+  background: transparent;
+
+  color: #777;
+
+  font-size: 0.9rem;
+
+  cursor: pointer;
+
+  transition: color 0.2s ease;
+}
+
+.upload-back:hover {
+  color: #7b61ff;
+}
+
+
+/* =========================
+   INTRO
+========================= */
+
+.assessment-upload-container h1 {
+  margin: 18px 0;
+
+  font-size: 3.5rem;
+
+  line-height: 1.08;
+
+  letter-spacing: -1px;
+}
+
+.assessment-upload-container h1 span {
+  color: #7b61ff;
+}
+
+.assessment-upload-container .assessment-intro {
+  max-width: 620px;
+
+  margin: 0 auto 42px;
+
+  color: #777;
+
+  line-height: 1.7;
+}
+
+
+/* =========================
+   UPLOAD CARD
+========================= */
+
+.upload-card {
+  padding: 30px;
+
+  background: white;
+
+  border: 1px solid #e8e2ef;
+
+  border-radius: 25px;
+
+  box-shadow:
+    0 20px 60px
+    rgba(80, 60, 120, 0.08);
+}
+
+
+/* =========================
+   DROPZONE
+========================= */
+
+.upload-dropzone {
+  min-height: 330px;
+
+  padding: 45px 25px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  border: 1.5px dashed #d9d0e8;
+
+  border-radius: 20px;
+
+  background: #fcfbff;
+
+  cursor: pointer;
+
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.upload-dropzone:hover {
+  border-color: #7b61ff;
+
+  background: #faf8ff;
+}
+
+.upload-dropzone input {
+  display: none;
+}
+
+
+/* =========================
+   UPLOAD ICON
+========================= */
+
+.upload-icon {
+  width: 58px;
+  height: 58px;
+
+  margin-bottom: 20px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 17px;
+
+  background: #f2efff;
+
+  color: #7b61ff;
+
+  font-size: 1.8rem;
+
+  font-weight: 600;
+}
+
+
+.upload-dropzone h2 {
+  margin: 0 0 9px;
+
+  font-size: 1.35rem;
+}
+
+
+.upload-dropzone p {
+  margin: 0 0 12px;
+
+  color: #777;
+
+  font-size: 0.95rem;
+}
+
+
+.upload-dropzone > span {
+  color: #aaa;
+
+  font-size: 0.8rem;
+}
+
+
+/* =========================
+   PREVIEW
+========================= */
+
+.artwork-preview {
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  gap: 18px;
+}
+
+
+.artwork-preview img {
+  display: block;
+
+  width: 100%;
+
+  max-height: 500px;
+
+  object-fit: contain;
+
+  border-radius: 16px;
+
+  background: #f7f6f4;
+}
+
+
+.change-artwork {
+  padding: 0;
+
+  border: none;
+
+  background: transparent;
+
+  color: #7b61ff;
+
+  font-size: 0.9rem;
+
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+
+.change-artwork:hover {
+  text-decoration: underline;
+}
+
+
+/* =========================
+   ERROR
+========================= */
+
+.upload-error {
+  margin-top: 18px;
+
+  padding: 12px 15px;
+
+  border-radius: 10px;
+
+  background: #fff2f2;
+
+  color: #b54b4b;
+
+  font-size: 0.9rem;
+}
+
+
+/* =========================
+   CONTINUE BUTTON
+========================= */
+
+.continue-button {
+  width: 100%;
+
+  margin-top: 22px;
+
+  padding: 16px;
+
+  border: none;
+
+  border-radius: 12px;
+
+  background: #7b61ff;
+
+  color: white;
+
+  font-size: 1rem;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+
+.continue-button:hover:not(:disabled) {
+  opacity: 0.92;
+
+  transform: translateY(-1px);
+}
+
+
+.continue-button:disabled {
+  opacity: 0.45;
+
+  cursor: not-allowed;
+}
+
+
+/* =========================
+   NOTE
+========================= */
+
+.upload-note {
+  margin: 22px auto 0;
+
+  max-width: 560px;
+
+  color: #aaa;
+
+  font-size: 0.8rem;
+
+  line-height: 1.5;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+  .assessment-upload-page {
+    padding: 30px 16px 50px;
+  }
+
+  .upload-back {
+    margin-bottom: 35px;
+  }
+
+  .assessment-upload-container h1 {
+    font-size: 2.45rem;
+  }
+
+  .assessment-upload-container .assessment-intro {
+    font-size: 0.95rem;
+  }
+
+  .upload-card {
+    padding: 18px;
+
+    border-radius: 20px;
+  }
+
+  .upload-dropzone {
+    min-height: 280px;
+
+    padding: 30px 18px;
+  }
+
+}
+/* ART MENTOR — ASSESSMENT UPLOAD PALETTE */
+
+.assessment-upload-page {
+  background: #f7f5fa;
+  color: #292436;
+}
+
+.upload-back {
+  color: #6f579f;
+}
+
+.assessment-upload-page .upload-label,
+.assessment-upload-page .upload-icon {
+  color: #6f579f;
+}
+
+.assessment-upload-page .upload-dropzone {
+  background: #f5f1fa;
+  border-color: #cfc2e1;
+}
+
+.assessment-upload-page .upload-dropzone:hover {
+  background: #eee8f5;
+  border-color: #8069ad;
+}
+
+.assessment-upload-page .upload-preview {
+  background: #ffffff;
+  border-color: #e5dfed;
+}
+
+.assessment-upload-page button[type="submit"] {
+  background: #8069ad;
+}
+
+.assessment-upload-page button[type="submit"]:hover {
+  background: #654f91;
+}

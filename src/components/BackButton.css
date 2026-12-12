@@ -1,0 +1,57 @@
+
+.am-feature-back-wrap {
+  width: 100%;
+  margin: 0 0 22px;
+  display: flex;
+  align-items: center;
+}
+
+.am-feature-back {
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 15px;
+  border: 1px solid #e5dcef;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #67518f;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  transition:
+    background 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    transform 160ms ease;
+}
+
+.am-feature-back:hover {
+  background: #f7f3fc;
+  border-color: #cfc0e8;
+  color: #56398f;
+  transform: translateX(-2px);
+}
+
+.am-feature-back:focus-visible {
+  outline: 3px solid rgba(121, 80, 217, 0.25);
+  outline-offset: 3px;
+}
+
+.am-feature-back span:first-child {
+  font-size: 17px;
+  line-height: 1;
+}
+
+/* Hide the old page-specific Back buttons.
+   The shared button is now displayed by WorkspaceLayout. */
+
+.ag-header .ag-back-btn {
+  display: none !important;
+}
+
+.drawing-compare-topbar > button {
+  display: none !important;
+}

@@ -1,0 +1,403 @@
+.sketchling-insight-page {
+  min-height: 100vh;
+  padding: 60px 20px;
+
+  background:
+    radial-gradient(
+      circle at top left,
+      rgba(123, 97, 255, 0.08),
+      transparent 35%
+    ),
+    #faf9f7;
+}
+
+.insight-container {
+  width: min(850px, 100%);
+  margin: auto;
+}
+
+/* =========================
+   SKETCHLING INTRO
+========================= */
+
+.insight-sketchling {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+
+  max-width: 700px;
+  margin: 0 auto 35px;
+}
+
+.insight-character {
+  width: 70px;
+  height: 70px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border-radius: 22px;
+
+  background: #eee9ff;
+  color: #7b61ff;
+
+  font-size: 2.3rem;
+
+  animation: insightFloat 3s ease-in-out infinite;
+}
+
+.insight-speech {
+  padding: 17px 21px;
+
+  border-radius: 19px;
+
+  background: white;
+
+  box-shadow:
+    0 10px 30px
+    rgba(70, 50, 100, 0.06);
+}
+
+.insight-speech strong {
+  color: #7b61ff;
+  font-size: 0.9rem;
+}
+
+.insight-line {
+  margin-top: 9px;
+
+  color: #555;
+
+  font-size: 0.95rem;
+  line-height: 1.55;
+
+  animation: lineAppear 0.5s ease both;
+}
+
+.insight-line strong {
+  color: #292630;
+}
+
+/* =========================
+   MAIN CARD
+========================= */
+
+.insight-card {
+  padding: 36px;
+
+  border: 1px solid #e7e0f2;
+  border-radius: 26px;
+
+  background: white;
+
+  box-shadow:
+    0 22px 60px
+    rgba(70, 50, 100, 0.07);
+
+  animation: cardAppear 0.7s ease both;
+}
+
+/* Small purple labels */
+
+.insight-label {
+  color: #7b61ff;
+
+  font-size: 0.68rem;
+  font-weight: 700;
+
+  letter-spacing: 1.5px;
+}
+
+/* Main AI observation */
+
+.insight-card h1 {
+  max-width: 650px;
+
+  margin: 13px 0 16px;
+
+  font-size: 2.25rem;
+  line-height: 1.15;
+
+  letter-spacing: -0.5px;
+}
+
+.insight-card h1 span {
+  color: #7b61ff;
+}
+
+/* Main descriptive text */
+
+.insight-main-text {
+  max-width: 620px;
+
+  color: #777;
+
+  font-size: 0.98rem;
+  line-height: 1.65;
+}
+
+/* =========================
+   OBSERVATIONS
+========================= */
+
+.insight-observations {
+  margin-top: 28px;
+  padding-top: 24px;
+
+  border-top: 1px solid #eeeaf3;
+}
+
+.insight-observations h2 {
+  margin-bottom: 13px;
+
+  font-size: 1.2rem;
+  color: #292630;
+}
+
+.insight-observations p {
+  margin-top: 8px;
+
+  color: #666;
+
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+/* =========================
+   STRENGTHS + IMPROVEMENTS
+========================= */
+
+.insight-columns {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 14px;
+
+  margin: 28px 0;
+}
+
+.insight-positive,
+.insight-growth {
+  display: flex;
+  gap: 12px;
+
+  padding: 18px;
+
+  border-radius: 17px;
+}
+
+.insight-positive {
+  background: #f5f2ff;
+}
+
+.insight-growth {
+  background: #faf9f7;
+}
+
+.insight-positive > span,
+.insight-growth > span {
+  color: #7b61ff;
+
+  font-size: 1.25rem;
+}
+
+.insight-positive strong,
+.insight-growth strong {
+  color: #292630;
+
+  font-size: 0.95rem;
+}
+
+.insight-positive p,
+.insight-growth p {
+  margin-top: 7px;
+
+  color: #777;
+
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+/* =========================
+   FINAL SKETCHLING MESSAGE
+========================= */
+
+.insight-final-message {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  margin: 24px 0;
+
+  padding: 15px;
+
+  border-radius: 16px;
+
+  background: #fffaf0;
+}
+
+.small-sketchling {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 42px;
+  height: 42px;
+
+  flex-shrink: 0;
+
+  border-radius: 13px;
+
+  background: #eee9ff;
+  color: #7b61ff;
+}
+
+.insight-final-message p {
+  color: #666;
+
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+/* =========================
+   NEXT MISSION
+========================= */
+
+.next-mission {
+  margin: 25px 0;
+
+  padding: 20px;
+
+  border-radius: 17px;
+
+  background: #f5f2ff;
+}
+
+.next-mission h2 {
+  margin: 8px 0;
+
+  font-size: 1.25rem;
+}
+
+.next-mission p {
+  color: #666;
+
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.next-mission span {
+  display: inline-block;
+
+  margin-top: 10px;
+
+  color: #7b61ff;
+
+  font-size: 0.82rem;
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+.insight-card button {
+  width: 100%;
+
+  margin-top: 12px;
+
+  padding: 15px;
+
+  border: none;
+
+  border-radius: 12px;
+
+  background: #7b61ff;
+
+  color: white;
+
+  font-size: 0.95rem;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.insight-card button:hover {
+  opacity: 0.92;
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes insightFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-3deg);
+  }
+
+  50% {
+    transform: translateY(-7px) rotate(3deg);
+  }
+}
+
+@keyframes lineAppear {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cardAppear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 650px) {
+  .sketchling-insight-page {
+    padding: 35px 15px;
+  }
+
+  .insight-card {
+    padding: 24px;
+  }
+
+  .insight-card h1 {
+    font-size: 1.85rem;
+  }
+
+  .insight-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .insight-sketchling {
+    gap: 12px;
+  }
+
+  .insight-character {
+    width: 55px;
+    height: 55px;
+
+    font-size: 1.8rem;
+  }
+}

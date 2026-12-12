@@ -1,0 +1,528 @@
+/* ==========================================
+   ART MENTOR — DAILY MISSION
+   Two-Column Studio Practice Workbench
+========================================== */
+
+.mission-page {
+  --m-ink: #221c33;
+  --m-muted: #6c647d;
+  --m-line: #e6dff2;
+  --m-line-strong: #cfc2e8;
+  --m-surface: #ffffff;
+  --m-tint: #f6f3fc;
+  --m-plum: #6f4bc0;
+  --m-plum-dark: #5736a3;
+  --m-plum-soft: #ede6fb;
+  --m-sage-bg: #ecf7f1;
+  --m-sage-ink: #1e6b47;
+
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 6px 0 56px;
+  color: var(--m-ink);
+}
+
+.mission-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--m-plum);
+}
+
+.mission-eyebrow::before {
+  content: "";
+  width: 16px;
+  height: 2px;
+  border-radius: 99px;
+  background: var(--m-plum);
+}
+
+/* ==========================================
+   HERO BANNER + METRIC TILES
+========================================== */
+
+.mission-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(290px, 1fr);
+  gap: 24px;
+  align-items: center;
+  padding: 26px 28px;
+  border: 1px solid var(--m-line);
+  border-radius: 20px;
+  background: linear-gradient(125deg, #f3eefc 0%, #fcfbfe 60%, #ffffff 100%);
+  box-shadow: 0 8px 24px rgba(52, 34, 92, 0.04);
+}
+
+.mission-hero h1 {
+  margin: 10px 0 8px;
+  font-family: Manrope, inherit;
+  font-size: clamp(26px, 3.1vw, 36px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--m-ink);
+}
+
+.mission-hero-copy p {
+  margin: 0;
+  max-width: 58ch;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--m-muted);
+}
+
+.mission-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.mission-metric-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 14px;
+  border: 1px solid var(--m-line);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.mission-metric-tile span {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--m-muted);
+}
+
+.mission-metric-tile strong {
+  margin-top: 8px;
+  font-family: Manrope, inherit;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--m-ink);
+  word-break: break-word;
+}
+
+.mission-metric-tile small {
+  margin-top: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--m-plum);
+}
+
+/* ==========================================
+   TWO-COLUMN WORKBENCH
+========================================== */
+
+.mission-workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(320px, 1fr);
+  gap: 24px;
+  align-items: start;
+  margin-top: 24px;
+}
+
+/* ==========================================
+   LEFT: PRACTICE STEPS & MENTOR NOTE
+========================================== */
+
+.mission-brief-card {
+  padding: 24px;
+  border: 1px solid var(--m-line);
+  border-radius: 20px;
+  background: var(--m-surface);
+  box-shadow: 0 6px 20px rgba(45, 32, 66, 0.03);
+}
+
+.mission-section-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--m-line);
+}
+
+.mission-section-head h2 {
+  margin: 6px 0 4px;
+  font-family: Manrope, inherit;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.mission-section-head p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--m-muted);
+  line-height: 1.55;
+}
+
+.mission-step-pill {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--m-plum-soft);
+  color: var(--m-plum-dark);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.mission-steps-list {
+  display: grid;
+  gap: 12px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mission-step-btn {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  padding: 15px 16px;
+  border: 1px solid var(--m-line);
+  border-radius: 15px;
+  background: var(--m-surface);
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  transition:
+    border-color 160ms ease,
+    background 160ms ease,
+    transform 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.mission-step-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--m-line-strong);
+  box-shadow: 0 6px 16px rgba(58, 40, 96, 0.05);
+}
+
+.mission-step-btn.is-checked {
+  border-color: #bfe3d1;
+  background: #f9fdfb;
+}
+
+.mission-step-num {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  border: 1px solid var(--m-line-strong);
+  background: var(--m-tint);
+  color: var(--m-plum);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.mission-step-btn.is-checked .mission-step-num {
+  border-color: #bfe3d1;
+  background: var(--m-sage-bg);
+  color: var(--m-sage-ink);
+}
+
+.mission-step-text {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--m-ink);
+}
+
+.mission-step-btn.is-checked .mission-step-text {
+  color: var(--m-muted);
+  text-decoration: line-through;
+}
+
+.mission-step-check {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--m-muted);
+}
+
+.mission-step-btn.is-checked .mission-step-check {
+  color: var(--m-sage-ink);
+}
+
+.mission-mentor-note {
+  margin-top: 22px;
+  padding: 18px 20px;
+  border: 1px solid var(--m-line-strong);
+  border-left: 4px solid var(--m-plum);
+  border-radius: 15px;
+  background: linear-gradient(120deg, #f6f2fd 0%, #ffffff 80%);
+}
+
+.mission-mentor-note strong {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--m-plum-dark);
+}
+
+.mission-mentor-note p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--m-ink);
+}
+
+/* ==========================================
+   RIGHT: STICKY UPLOAD & COMPLETION DOCK
+========================================== */
+
+.mission-dock-card {
+  position: sticky;
+  top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 24px;
+  border: 1px solid var(--m-line-strong);
+  border-radius: 20px;
+  background: linear-gradient(180deg, #faf8fe 0%, #ffffff 100%);
+  box-shadow: 0 10px 28px rgba(45, 32, 66, 0.05);
+}
+
+.mission-dock-head h2 {
+  margin: 6px 0 4px;
+  font-family: Manrope, inherit;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.mission-dock-head p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--m-muted);
+}
+
+.mission-dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 156px;
+  padding: 20px;
+  border: 1.5px dashed var(--m-line-strong);
+  border-radius: 15px;
+  background: var(--m-surface);
+  color: var(--m-ink);
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.mission-dropzone:hover,
+.mission-dropzone.is-dragging {
+  border-color: var(--m-plum);
+  background: var(--m-tint);
+}
+
+.mission-drop-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: var(--m-plum-soft);
+  color: var(--m-plum);
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.mission-dropzone strong {
+  font-size: 13.5px;
+  font-weight: 800;
+}
+
+.mission-dropzone small {
+  font-size: 11.5px;
+  color: var(--m-muted);
+}
+
+.mission-preview-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--m-line);
+  border-radius: 15px;
+  background: var(--m-surface);
+}
+
+.mission-preview-card img {
+  display: block;
+  width: 100%;
+  max-height: 240px;
+  object-fit: contain;
+  border-radius: 10px;
+  background: var(--m-tint);
+}
+
+.mission-preview-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.mission-preview-meta span {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--m-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mission-preview-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.mission-ghost-btn {
+  padding: 6px 10px;
+  border: 1px solid var(--m-line-strong);
+  border-radius: 9px;
+  background: var(--m-surface);
+  color: var(--m-ink);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mission-ghost-btn:hover {
+  border-color: var(--m-plum);
+  color: var(--m-plum);
+}
+
+.mission-error {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fdf2f2;
+  border: 1px solid #f3c6c6;
+  color: #a62b2b;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.mission-complete-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 12px;
+  background: var(--m-plum);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(111, 75, 192, 0.24);
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+.mission-complete-btn:hover:not(:disabled) {
+  background: var(--m-plum-dark);
+  transform: translateY(-1px);
+}
+
+.mission-complete-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.mission-dock-note {
+  margin: 0;
+  text-align: center;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--m-muted);
+}
+
+/* ==========================================
+   EMPTY / LOADING STATE
+========================================== */
+
+.mission-state-box {
+  padding: 36px 28px;
+  border: 1px solid var(--m-line);
+  border-radius: 20px;
+  background: var(--m-surface);
+  text-align: center;
+}
+
+.mission-state-box h1 {
+  margin: 10px 0 8px;
+  font-family: Manrope, inherit;
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.mission-state-box p {
+  margin: 0 auto 20px;
+  max-width: 48ch;
+  font-size: 14px;
+  color: var(--m-muted);
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 960px) {
+  .mission-hero,
+  .mission-workbench {
+    grid-template-columns: 1fr;
+  }
+
+  .mission-dock-card {
+    position: static;
+  }
+}
+
+@media (max-width: 600px) {
+  .mission-hero,
+  .mission-brief-card,
+  .mission-dock-card {
+    padding: 18px;
+    border-radius: 16px;
+  }
+
+  .mission-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .mission-step-btn {
+    grid-template-columns: 34px minmax(0, 1fr);
+    padding: 13px;
+  }
+
+  .mission-step-check {
+    grid-column: 2;
+  }
+}

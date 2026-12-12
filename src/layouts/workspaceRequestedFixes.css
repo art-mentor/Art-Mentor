@@ -1,0 +1,15 @@
+
+/* Keep Sketchling attached to the viewport on long feature pages. */
+.sketchling-positioner {
+  position: fixed !important;
+  z-index: 9999 !important;
+}
+
+/* Remove the redundant page-level navigation controls. */
+.ag-header .ag-back-btn {
+  display: none !important;
+}
+
+.drawing-compare-topbar > button:first-child {
+  display: none !important;
+}

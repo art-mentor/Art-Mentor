@@ -1,0 +1,267 @@
+
+.art-journal {
+  --journal-ink: #302b36;
+  --journal-muted: #77717d;
+  --journal-accent: #7658bd;
+  --journal-border: #eee8f1;
+  width: min(1180px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 48px 0 80px;
+  color: var(--journal-ink);
+}
+
+.art-journal__header {
+  max-width: 760px;
+  margin-bottom: 36px;
+}
+
+.art-journal__eyebrow {
+  color: var(--journal-accent);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.art-journal__header h1 {
+  margin: 10px 0;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  line-height: 1.1;
+}
+
+.art-journal__header > p:not(.art-journal__eyebrow) {
+  max-width: 600px;
+  color: var(--journal-muted);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.art-journal__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.art-journal button {
+  min-height: 44px;
+  padding: 11px 17px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    transform 160ms ease,
+    background 160ms ease;
+}
+
+.art-journal button:hover {
+  transform: translateY(-1px);
+}
+
+.art-journal button:focus-visible,
+.art-journal input:focus-visible {
+  outline: 3px solid #c9b8f5;
+  outline-offset: 3px;
+}
+
+.art-journal__primary {
+  color: #fff;
+  background: var(--journal-accent);
+}
+
+.art-journal__primary:hover {
+  background: #60439f;
+}
+
+.art-journal__secondary {
+  color: var(--journal-ink);
+  background: #fff;
+  border-color: var(--journal-border) !important;
+}
+
+.art-journal__search {
+  display: grid;
+  gap: 8px;
+  max-width: 520px;
+  margin-bottom: 28px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.art-journal__search input {
+  width: 100%;
+  min-height: 46px;
+  padding: 12px 14px;
+  border: 1px solid var(--journal-border);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--journal-ink);
+  font: inherit;
+}
+
+.art-journal__empty {
+  padding: 48px 24px;
+  border: 1px dashed #d9cfe3;
+  border-radius: 20px;
+  text-align: center;
+  background: #fcfaff;
+}
+
+.art-journal__empty-icon {
+  color: var(--journal-accent);
+  font-size: 2.8rem;
+}
+
+.art-journal__empty h2 {
+  margin-bottom: 8px;
+}
+
+.art-journal__empty p {
+  max-width: 470px;
+  margin: 0 auto 22px;
+  color: var(--journal-muted);
+  line-height: 1.65;
+}
+
+.art-journal__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.art-journal__card {
+  overflow: hidden;
+  border: 1px solid var(--journal-border);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 6px 24px rgb(48 43 54 / 5%);
+}
+
+.art-journal__image,
+.art-journal__image-placeholder {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background: #f7f4f8;
+}
+
+.art-journal__image-placeholder {
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  color: var(--journal-muted);
+  text-align: center;
+}
+
+.art-journal__card-content {
+  padding: 18px;
+}
+
+.art-journal__date {
+  color: var(--journal-muted);
+  font-size: 0.78rem;
+}
+
+.art-journal__card h2 {
+  margin: 8px 0;
+  font-size: 1.15rem;
+  overflow-wrap: anywhere;
+}
+
+.art-journal__medium {
+  color: var(--journal-accent);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.art-journal__card-content > p {
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.art-journal details {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--journal-border);
+}
+
+.art-journal summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.art-journal__delete {
+  margin-top: 14px;
+  color: #8d374a;
+  background: #fff3f4;
+}
+
+@media (max-width: 900px) {
+  .art-journal__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .art-journal {
+    width: min(100% - 28px, 1180px);
+    padding-top: 30px;
+  }
+
+  .art-journal__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .art-journal__actions {
+    flex-direction: column;
+  }
+
+  .art-journal__actions button {
+    width: 100%;
+  }
+}
+
+/* ART MENTOR — ARTWORK JOURNAL PALETTE */
+
+.art-journal {
+  --journal-ink: #292436;
+  --journal-muted: #777184;
+  --journal-accent: #6f579f;
+  --journal-border: #e5dfed;
+
+  color: var(--journal-ink);
+}
+
+.art-journal__eyebrow {
+  color: #6f579f;
+}
+
+.art-journal__empty {
+  background: #f5f1fa;
+  border-color: #d8cce8;
+}
+
+.art-journal__card,
+.art-journal__entry,
+.art-journal__modal {
+  background: #ffffff;
+  border-color: #e5dfed;
+}
+
+.art-journal button {
+  accent-color: #8069ad;
+}
+
+.art-journal button:focus-visible {
+  outline-color: #b9a8d4;
+}
+
+.art-journal__actions button:first-child {
+  background: #8069ad;
+}
+
+.art-journal__actions button:first-child:hover {
+  background: #654f91;
+}

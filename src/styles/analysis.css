@@ -1,0 +1,27 @@
+.analysis-card{
+
+background:white;
+
+padding:18px;
+
+border-radius:18px;
+
+box-shadow:0 10px 30px rgba(0,0,0,.08);
+
+}
+
+.analysis-card h4{
+
+margin-bottom:10px;
+
+color:#7b61ff;
+
+}
+
+.analysis-card p{
+
+color:#555;
+
+line-height:1.6;
+
+}

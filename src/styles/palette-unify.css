@@ -1,0 +1,164 @@
+/* ART MENTOR — UNIFIED FEATURE PALETTE */
+
+/* Shared feature colors */
+:root {
+  --am-bg: #f7f5fb;
+  --am-surface: #ffffff;
+  --am-surface-soft: #f0ecf8;
+  --am-ink: #282238;
+  --am-muted: #777184;
+  --am-line: #e6e0ef;
+
+  --am-purple: #765cae;
+  --am-purple-dark: #5f478f;
+  --am-purple-soft: #e9e2f5;
+}
+
+/* Learning Path */
+.art-path-page {
+  background:
+    radial-gradient(
+      circle at top right,
+      rgba(118, 92, 174, 0.06),
+      transparent 35%
+    ),
+    var(--am-bg);
+}
+
+.art-path-label,
+.art-path-page .small-label,
+.art-path-container > h1 span,
+.step-content span,
+.path-step.completed h3 {
+  color: var(--am-purple-dark);
+}
+
+.path-overview {
+  background: linear-gradient(
+    135deg,
+    #eee8f6,
+    #f7f4fb
+  );
+}
+
+.path-step.active {
+  border-color: #d8cce9;
+  background: #faf8fd;
+  box-shadow: 0 10px 25px rgba(70, 50, 100, 0.06);
+}
+
+.step-number {
+  background: var(--am-purple-soft);
+  color: var(--am-purple-dark);
+}
+
+.path-step.completed .step-number,
+.begin-path-button {
+  background: var(--am-purple);
+}
+
+.path-mission {
+  background: #f5f1fa;
+  border-color: #e4dced;
+}
+
+/* Compare My Drawing */
+.drawing-compare-page {
+  --dc-ink: var(--am-ink);
+  --dc-muted: var(--am-muted);
+  --dc-purple: var(--am-purple);
+  --dc-purple-dark: var(--am-purple-dark);
+  --dc-lilac: var(--am-purple-soft);
+  --dc-paper: var(--am-surface);
+  --dc-line: var(--am-line);
+  --dc-bg: var(--am-bg);
+}
+
+/* Artwork Guide */
+.ag-shell {
+  --ag-ink: var(--am-ink);
+  --ag-muted: var(--am-muted);
+  --ag-purple: var(--am-purple);
+  --ag-purple-dark: var(--am-purple-dark);
+  --ag-lilac: var(--am-purple-soft);
+  --ag-paper: var(--am-surface);
+  --ag-bg: var(--am-bg);
+  --ag-line: var(--am-line);
+}
+
+.ag-primary-btn {
+  box-shadow: 0 4px 14px rgba(70, 50, 100, 0.12);
+}
+
+.ag-dropzone:hover {
+  background: #f3eff9;
+}
+
+/* Artwork Journal */
+.art-journal {
+  --journal-ink: var(--am-ink);
+  --journal-muted: var(--am-muted);
+  --journal-accent: var(--am-purple);
+  --journal-border: var(--am-line);
+}
+
+.art-journal__empty {
+  background: #faf8fd;
+  border-color: #d8cce9;
+}
+
+/* Assessment */
+.assessment-page,
+.assessment-upload-page,
+.assessment-result-page {
+  background: var(--am-bg);
+  color: var(--am-ink);
+}
+
+.assessment-label,
+.assessment-container h1 span,
+.assessment-card-symbol,
+.assessment-tips strong,
+.result-symbol,
+.result-label,
+.result-section-label,
+.results-heading h1 span {
+  color: var(--am-purple-dark);
+}
+
+.assessment-card button {
+  background: var(--am-purple);
+}
+
+.assessment-card button:hover {
+  background: var(--am-purple-dark);
+}
+
+.upload-dropzone:hover {
+  border-color: var(--am-purple);
+  background: #f3eff9;
+}
+
+/* Activity, Subject Breakdown, My Plan, Profile */
+.feature-page {
+  --atelier-ink: var(--am-ink);
+  --atelier-muted: var(--am-muted);
+  --atelier-purple: var(--am-purple);
+  --atelier-purple-dark: var(--am-purple-dark);
+  --atelier-lilac: var(--am-purple-soft);
+  --atelier-line: var(--am-line);
+  --atelier-paper: var(--am-surface);
+}
+
+/* Profile */
+.profile-page {
+  background: var(--am-bg);
+}
+
+.profile-avatar {
+  background: var(--am-purple);
+}
+
+.profile-card strong {
+  color: var(--am-purple-dark);
+}

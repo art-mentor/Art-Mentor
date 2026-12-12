@@ -1,0 +1,110 @@
+.mission-complete-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  background: #faf9f7;
+  text-align: center;
+}
+
+.mission-complete-content {
+  width: min(700px, 100%);
+}
+
+.completion-symbol {
+  color: #7b61ff;
+  font-size: 6rem;
+  animation: completionFloat 2s ease-in-out infinite;
+}
+
+.completion-label {
+  color: #7b61ff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.mission-complete-content h1 {
+  margin: 18px 0;
+  font-size: 3.5rem;
+  line-height: 1.05;
+}
+
+.mission-complete-content h1 span {
+  color: #7b61ff;
+}
+
+.mission-complete-content > p:not(.completion-label) {
+  color: #777;
+  line-height: 1.6;
+  max-width: 560px;
+  margin: auto;
+}
+
+.completion-stats {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin: 40px 0;
+}
+
+.completion-stats div {
+  min-width: 140px;
+  padding: 20px;
+  border-radius: 16px;
+  background: white;
+  box-shadow: 0 10px 30px rgba(80, 60, 120, 0.06);
+}
+
+.completion-stats strong {
+  display: block;
+  margin-bottom: 7px;
+  color: #7b61ff;
+  font-size: 1.5rem;
+}
+
+.completion-stats span {
+  color: #888;
+  font-size: 0.8rem;
+}
+
+.mission-complete-content button {
+  display: block;
+  width: min(430px, 100%);
+  margin: 10px auto;
+  padding: 16px 28px;
+  border: none;
+  border-radius: 12px;
+  background: #7b61ff;
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.secondary-completion-button {
+  background: transparent !important;
+  color: #7b61ff !important;
+  border: 1px solid #ddd !important;
+}
+
+@keyframes completionFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@media (max-width: 600px) {
+  .mission-complete-content h1 {
+    font-size: 2.7rem;
+  }
+
+  .completion-stats {
+    flex-direction: column;
+  }
+}

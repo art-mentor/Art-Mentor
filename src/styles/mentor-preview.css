@@ -1,0 +1,252 @@
+
+.am-mentor-section {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(36px, 7vw, 88px);
+  padding-top: 80px;
+  padding-bottom: 100px;
+  border-top: 1px solid #f0ebf4;
+}
+
+.mentor-copy h2 {
+  font-size: clamp(35px, 4.3vw, 51px);
+}
+
+.mentor-copy > p:not(.mentor-honesty) {
+  max-width: 480px;
+  color: #7b7287;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.mentor-benefits {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 25px 0 28px;
+  padding: 0;
+  list-style: none;
+}
+
+.mentor-benefits li {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  color: #61576f;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.mentor-benefits li span {
+  display: grid;
+  flex: 0 0 auto;
+  width: 21px;
+  height: 21px;
+  place-items: center;
+  border-radius: 50%;
+  background: #f0eaff;
+  color: #6c4cc4;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.mentor-honesty {
+  max-width: 400px;
+  margin: 16px 0 0;
+  color: #9890a2;
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+.mentor-demo {
+  overflow: hidden;
+  border: 1px solid #e9e1f1;
+  border-radius: 23px;
+  background: #fff;
+  box-shadow: 0 24px 70px rgba(56, 37, 83, 0.1);
+}
+
+.mentor-demo-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 20px 22px;
+  border-bottom: 1px solid #f0ebf4;
+  background: #fdfbff;
+}
+
+.mentor-demo-identity {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.mentor-demo-identity img {
+  width: 39px;
+  height: 39px;
+  border-radius: 12px;
+}
+
+.mentor-demo-identity strong,
+.mentor-demo-identity span {
+  display: block;
+}
+
+.mentor-demo-identity strong {
+  color: #342a43;
+  font-size: 12px;
+}
+
+.mentor-demo-identity span {
+  margin-top: 5px;
+  color: #91869f;
+  font-size: 10px;
+}
+
+.mentor-demo-status {
+  padding: 6px 8px;
+  border: 1px solid #e8e0f4;
+  border-radius: 6px;
+  color: #8068b7;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.mentor-chat-body {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  padding: 23px;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(243, 236, 255, 0.48), transparent 55%),
+    #fff;
+}
+
+.mentor-chat-date {
+  color: #a096ad;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-align: center;
+}
+
+.mentor-message {
+  max-width: 92%;
+  padding: 14px 15px;
+  border-radius: 15px;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.mentor-user-message {
+  align-self: flex-end;
+  border: 1px solid #e9e0fa;
+  border-bottom-right-radius: 5px;
+  background: #f3edff;
+  color: #4f4168;
+}
+
+.mentor-assistant-message {
+  display: flex;
+  align-self: flex-start;
+  gap: 10px;
+  border: 1px solid #eee8f4;
+  border-bottom-left-radius: 5px;
+  background: #fffdfd;
+  color: #6f657d;
+}
+
+.mentor-message-star {
+  flex: 0 0 auto;
+  color: #7a59d7;
+  font-size: 18px;
+}
+
+.mentor-assistant-message p {
+  margin: 0 0 11px;
+}
+
+.mentor-assistant-message p:last-of-type {
+  margin-bottom: 10px;
+}
+
+.mentor-assistant-message strong {
+  color: #443750;
+}
+
+.mentor-message-footnote {
+  display: block;
+  padding-top: 10px;
+  border-top: 1px solid #f0eaf5;
+  color: #8c7ba5;
+  font-size: 10px;
+}
+
+.mentor-demo-prompt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  min-height: 46px;
+  padding: 0 12px;
+  border: 1px solid #ebe4f1;
+  border-radius: 11px;
+  color: #a097aa;
+  font-size: 11px;
+}
+
+.mentor-prompt-icon {
+  display: grid;
+  width: 29px;
+  height: 29px;
+  place-items: center;
+  border-radius: 8px;
+  background: #7858d9;
+  color: white;
+  font-size: 16px;
+}
+
+.mentor-demo-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 20px;
+  border-top: 1px solid #f0ebf4;
+  color: #9b91a7;
+  font-size: 9px;
+}
+
+@media (max-width: 800px) {
+  .am-mentor-section {
+    grid-template-columns: 1fr;
+    padding-top: 65px;
+    padding-bottom: 80px;
+  }
+
+  .mentor-copy {
+    max-width: 620px;
+  }
+}
+
+@media (max-width: 480px) {
+  .mentor-demo-header {
+    padding: 16px;
+  }
+
+  .mentor-chat-body {
+    gap: 14px;
+    padding: 16px;
+  }
+
+  .mentor-message {
+    max-width: 100%;
+    font-size: 11px;
+  }
+
+  .mentor-demo-footer {
+    flex-direction: column;
+  }
+}

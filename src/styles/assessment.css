@@ -1,0 +1,161 @@
+.assessment-page {
+  min-height: 100vh;
+
+  padding: 70px 20px;
+
+  background: #faf9f7;
+}
+
+.assessment-container {
+  width: min(750px, 100%);
+
+  margin: auto;
+
+  text-align: center;
+}
+
+.assessment-label {
+  color: #7b61ff;
+
+  font-size: 0.72rem;
+  font-weight: 700;
+
+  letter-spacing: 1.5px;
+}
+
+.assessment-container h1 {
+  margin: 18px 0;
+
+  font-size: 3.7rem;
+
+  line-height: 1.05;
+}
+
+.assessment-container h1 span {
+  color: #7b61ff;
+}
+
+.assessment-intro {
+  max-width: 600px;
+
+  margin: 0 auto 45px;
+
+  color: #777;
+
+  line-height: 1.7;
+}
+
+.assessment-card {
+  padding: 40px;
+
+  border: 1px solid #e8e2ef;
+
+  border-radius: 25px;
+
+  background: white;
+
+  box-shadow:
+    0 20px 60px
+    rgba(80, 60, 120, 0.08);
+}
+
+.assessment-card-symbol {
+  margin-bottom: 20px;
+
+  color: #7b61ff;
+
+  font-size: 4rem;
+}
+
+.assessment-card h2 {
+  margin-bottom: 12px;
+
+  font-size: 1.8rem;
+}
+
+.assessment-card > p {
+  color: #777;
+
+  line-height: 1.6;
+}
+
+.assessment-tips {
+  display: grid;
+
+  gap: 10px;
+
+  margin: 30px 0;
+
+  text-align: left;
+}
+
+.assessment-tips div {
+  display: flex;
+  align-items: center;
+
+  gap: 15px;
+
+  padding: 14px;
+
+  border-radius: 12px;
+
+  background: #faf9f7;
+}
+
+.assessment-tips strong {
+  color: #7b61ff;
+}
+
+.assessment-tips span {
+  color: #666;
+}
+
+.assessment-card button {
+  width: 100%;
+
+  padding: 16px;
+
+  border: none;
+
+  border-radius: 12px;
+
+  background: #7b61ff;
+
+  color: white;
+
+  font-size: 1rem;
+
+  cursor: pointer;
+}
+
+.assessment-card button:hover {
+  opacity: 0.9;
+}
+/* ART MENTOR — ASSESSMENT PALETTE */
+
+.assessment-page {
+  background: #f7f5fa;
+}
+
+.assessment-label,
+.assessment-container h1 span {
+  color: #6f579f;
+}
+
+.assessment-card {
+  background: #ffffff;
+  border-color: #e5dfed;
+  box-shadow: 0 8px 25px rgba(48, 36, 69, 0.05);
+}
+
+.assessment-card button {
+  background: #8069ad;
+}
+
+.assessment-card button:hover {
+  background: #654f91;
+}
+
+.assessment-tips div {
+  background: #eee8f5;
+}
