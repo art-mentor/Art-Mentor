@@ -33,6 +33,8 @@ jobs:
 
       - name: Build
         run: npm run build
+        VITE_SUPABASE_URL=https://bquqntwociddxoetvddr.supabase.co
+        VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_dafnnlxqPKYIhrAILzlPkg_3XUzQJoI
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
