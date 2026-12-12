@@ -335,7 +335,10 @@ export default function WorkspaceLayout({ children }) {
             aria-label="Art Mentor home"
             onClick={() => setMobileOpen(false)}
           >
-            <img src="/artmentor-logo.png" alt="" />
+          <img
+  src={`${import.meta.env.BASE_URL}artmentor-logo.png`}
+  alt="Art Mentor"
+/>
 
             <span className="am-brand-wordmark">
               Art<span>Mentor</span>
