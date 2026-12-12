@@ -25,7 +25,7 @@ export default function Navbar() {
           aria-label="Art Mentor home"
           onClick={closeMenu}
         >
-          <img src="/artmentor-logo.png" alt="" />
+          <img src={`${import.meta.env.BASE_URL}artmentor-logo.png`} alt="Art Mentor" />
           <span>Art Mentor</span>
         </Link>
 
