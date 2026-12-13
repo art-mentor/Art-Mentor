@@ -1,3 +1,4 @@
+
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Sketchling from "../engine/Sketchling";
@@ -183,8 +184,19 @@ export default function Dashboard() {
         <div className="studio-brand">
           <img
             className="studio-brand-logo"
-            src="/artmentor-logo.png"
+            src={`${import.meta.env.BASE_URL}artmentor-logo.png`}
             alt="Art Mentor"
+            style={{
+              display: "block",
+              width: "42px",
+              height: "42px",
+              minWidth: "42px",
+              objectFit: "contain",
+              objectPosition: "center",
+              flexShrink: 0,
+              visibility: "visible",
+              opacity: 1,
+            }}
           />
 
           <div className="studio-brand-copy">
