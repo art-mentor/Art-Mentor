@@ -1,5 +1,6 @@
+
 import { useEffect, useState } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import "../styles/floatingMentor.css";
 
 const positions = [
@@ -12,6 +13,8 @@ const positions = [
 
 export default function FloatingMentor() {
   const location = useLocation();
+  const navigate = useNavigate();
+
   const [positionIndex, setPositionIndex] = useState(0);
   const [open, setOpen] = useState(false);
 
@@ -40,6 +43,7 @@ export default function FloatingMentor() {
           </button>
 
           <strong>Your Art Mentor</strong>
+
           <p>
             What are you working on today? Open a lesson or your daily
             mission, and I’ll be here when you need help.
@@ -50,7 +54,7 @@ export default function FloatingMentor() {
             className="floating-mentor-action"
             onClick={() => {
               setOpen(false);
-              window.location.href = "/mission";
+              navigate("/mission");
             }}
           >
             Go to daily mission
@@ -65,7 +69,10 @@ export default function FloatingMentor() {
         aria-label={open ? "Close Art Mentor" : "Open Art Mentor"}
         aria-expanded={open}
       >
-        <img src="/artmentor-logo.png" alt="" />
+        <img
+          src={`${import.meta.env.BASE_URL}artmentor-logo.png`}
+          alt=""
+        />
       </button>
     </div>
   );
