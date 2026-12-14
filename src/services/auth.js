@@ -1,7 +1,11 @@
+
 import { supabase } from "./supabase";
 
 const getRedirectUrl = (path) =>
-  `${window.location.origin}${path}`;
+  new URL(
+    path.replace(/^\/+/, ""),
+    `${window.location.origin}${import.meta.env.BASE_URL}`
+  ).toString();
 
 export async function signUpUser({ name, email, password }) {
   const { data, error } = await supabase.auth.signUp({
@@ -29,7 +33,6 @@ export async function signInUser({ email, password }) {
   return data;
 }
 
-// New Google accounts begin with the assessment.
 export async function signUpWithGoogle() {
   const { data, error } = await supabase.auth.signInWithOAuth({
     provider: "google",
@@ -46,7 +49,6 @@ export async function signUpWithGoogle() {
   return data;
 }
 
-// Returning Google users go straight to their dashboard.
 export async function signInWithGoogle() {
   const { data, error } = await supabase.auth.signInWithOAuth({
     provider: "google",
