@@ -3,8 +3,7 @@ import { MENTOR_API_URL } from "./apiConfig";
 
 const API_URL = MENTOR_API_URL;
 
-const GUIDE_TIMEOUT_MS = 105_000;
-const CHECKPOINT_TIMEOUT_MS = 40_000;
+const REQUEST_TIMEOUT_MS = 120_000;
 
 /* =========================================================
    STORAGE HELPERS
@@ -125,7 +124,7 @@ async function readResponse(response) {
 
 async function postJSON(
   body,
-  timeoutMs = 20_000,
+  timeoutMs = REQUEST_TIMEOUT_MS,
   customSignal
 ) {
   const controller = new AbortController();
@@ -230,8 +229,7 @@ export async function askSketchling(
         currentLesson: pageContext.currentLesson || null,
         guide: pageContext.guide || null,
       },
-    },
-    30_000
+    }
   );
 
   if (!data.answer) {
@@ -265,8 +263,7 @@ export async function analyzeArtwork(
           ? reflection.difficult
           : [],
       },
-    },
-    120_000
+    }
   );
 
   if (!data.analysis) {
@@ -305,8 +302,7 @@ export async function compareArtwork(
           missionContext.previousAnalysis || null,
         progress: missionContext.progress || {},
       },
-    },
-    45_000
+    }
   );
 
   if (!data.review) {
@@ -344,7 +340,7 @@ export async function generateArtworkGuide(
 
   const data = await postJSON(
     requestBody,
-    GUIDE_TIMEOUT_MS,
+    REQUEST_TIMEOUT_MS,
     options.signal
   );
 
@@ -403,7 +399,7 @@ export async function checkStepReadiness(
           : [],
       },
     },
-    CHECKPOINT_TIMEOUT_MS,
+    REQUEST_TIMEOUT_MS,
     options.signal
   );
 
