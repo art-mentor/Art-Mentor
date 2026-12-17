@@ -1,3 +1,4 @@
+
 import dotenv from "dotenv";
 import express from "express";
 import cors from "cors";
@@ -19,10 +20,11 @@ const ai = new GoogleGenAI({ apiKey });
 app.use(cors());
 app.use(express.json({ limit: "30mb" }));
 
-// Model configuration
 const MODEL = process.env.GEMINI_MODEL || "gemini-3.8-flash";
 const FALLBACK_MODEL =
   process.env.GEMINI_FALLBACK_MODEL || "gemini-3.5-flash-lite";
+
+const GEMINI_TIMEOUT_MS = 45_000;
 
 const PERSONALITY = `
 You are Sketchling, the personal art mentor inside Art Mentor.
@@ -92,7 +94,7 @@ function requireImage(image, message) {
 }
 
 // ============================================================
-// GEMINI RETRY AND FALLBACK
+// GEMINI ERROR HANDLING
 // ============================================================
 
 function getGeminiStatus(error) {
@@ -143,6 +145,10 @@ function wait(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+// ============================================================
+// GEMINI REQUEST WITH FALLBACK
+// ============================================================
+
 async function askGemini(prompt, images = [], json = true) {
   const parts = [{ text: prompt }];
 
@@ -171,12 +177,12 @@ async function askGemini(prompt, images = [], json = true) {
 
   let lastError = null;
 
-  // The backend owns retry and fallback logic.
-  // The browser sends one request instead of repeating the whole request.
-
   for (let modelIndex = 0; modelIndex < models.length; modelIndex += 1) {
     const model = models[modelIndex];
-    const attempts = modelIndex === 0 ? 2 : 1;
+
+    // One attempt per model. If the primary fails temporarily,
+    // move to the fallback instead of spending another full timeout.
+    const attempts = 1;
 
     for (let attempt = 0; attempt < attempts; attempt += 1) {
       try {
@@ -188,7 +194,7 @@ async function askGemini(prompt, images = [], json = true) {
           temperature: 0.35,
 
           httpOptions: {
-            timeout: 30_000,
+            timeout: GEMINI_TIMEOUT_MS,
 
             retryOptions: {
               attempts: 1,
@@ -235,22 +241,11 @@ async function askGemini(prompt, images = [], json = true) {
           error?.message || error
         );
 
-        // Invalid credentials and malformed requests are not transient.
-        // A missing model may still be recoverable through the fallback.
-
         if (!retryable && status !== 404) {
           throw error;
         }
 
-        // Retry the primary model once for temporary failures.
-
-        if (retryable && attempt + 1 < attempts) {
-          await wait(1000 * (attempt + 1));
-          continue;
-        }
-
-        // Move to the fallback model after the primary model is exhausted.
-
+        // A failed primary model moves directly to the fallback.
         break;
       }
     }
@@ -324,22 +319,18 @@ function errorResponse(res, error) {
 
   if (status === 429) {
     code = "AI_USAGE_LIMIT";
-
     message =
       "Sketchling has reached the AI service usage limit for now. Your reference is safe; please try again later.";
   } else if ([408, 504].includes(status)) {
     code = "AI_TIMEOUT";
-
     message =
       "The AI service took too long to respond. Your reference is safe; you can try again.";
   } else if ([500, 502, 503].includes(status)) {
     code = "AI_TEMPORARILY_UNAVAILABLE";
-
     message =
       "Sketchling's AI service is temporarily unavailable. Your reference is safe; please try again shortly.";
   } else if ([401, 403, 404].includes(status)) {
     code = "AI_CONFIGURATION";
-
     message =
       "The AI service configuration needs attention. Your reference is safe.";
   }
@@ -392,9 +383,7 @@ app.post("/api/mentor", async (req, res) => {
 
     const artist = artistContext(context);
 
-    // ========================================================
     // 1. CONVERSATIONAL MENTOR
-    // ========================================================
 
     if (mode === "question") {
       if (!String(question).trim()) {
@@ -432,9 +421,7 @@ Return a concise, conversational answer as plain text.
       return res.json({ success: true, mode, answer });
     }
 
-    // ========================================================
     // 2. GENERAL ARTWORK FEEDBACK
-    // ========================================================
 
     if (mode === "feedback") {
       requireImage(image, "Please upload an artwork image.");
@@ -497,9 +484,7 @@ If it is not artwork, set isArtwork to false and explain why.
       return res.json({ success: true, mode, analysis });
     }
 
-    // ========================================================
     // 3. ARTWORK GUIDE
-    // ========================================================
 
     if (mode === "teach") {
       requireImage(image, "Please upload a reference image.");
@@ -612,9 +597,7 @@ Return JSON:
       return res.json({ success: true, mode, guide });
     }
 
-    // ========================================================
     // 4. STEP CHECKPOINT
-    // ========================================================
 
     if (mode === "readiness") {
       const drawing = images?.drawing;
@@ -696,9 +679,7 @@ Confidence is an integer from 0 to 100. Do not give a grade.
       return res.json({ success: true, mode, readiness });
     }
 
-    // ========================================================
     // 5. REFERENCE VS ARTIST DRAWING
-    // ========================================================
 
     if (mode === "referenceCompare") {
       const reference = images?.original;
@@ -872,9 +853,7 @@ Keep the response focused on the selected mode. Do not add a score.
       return res.json({ success: true, mode, review });
     }
 
-    // ========================================================
     // 6. EXISTING MISSION COMPARISON
-    // ========================================================
 
     if (mode === "compare") {
       const original = images?.original;
@@ -957,5 +936,6 @@ app.listen(PORT, () => {
   console.log(`Gemini configured: ${Boolean(apiKey)}`);
   console.log(`Primary model: ${MODEL}`);
   console.log(`Fallback model: ${FALLBACK_MODEL}`);
+  console.log(`Gemini timeout: ${GEMINI_TIMEOUT_MS}ms`);
   console.log("----------------------------------------");
 });
