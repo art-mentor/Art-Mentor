@@ -110,7 +110,9 @@ function getGeminiStatus(error) {
 
   const message = `${error?.message || ""} ${error?.code || ""}`;
 
-  if (/RESOURCE_EXHAUSTED|rate.?limit|\b429\b/i.test(message)) return 429;
+  if (/RESOURCE_EXHAUSTED|rate.?limit|\b429\b/i.test(message)) {
+    return 429;
+  }
 
   if (
     /DEADLINE_EXCEEDED|timed out|timeout|aborterror|aborted|\b504\b/i.test(
@@ -146,7 +148,7 @@ function wait(ms) {
 }
 
 // ============================================================
-// GEMINI REQUEST WITH FALLBACK
+// GEMINI REQUEST WITH RETRIES AND FALLBACK
 // ============================================================
 
 async function askGemini(prompt, images = [], json = true) {
@@ -177,17 +179,13 @@ async function askGemini(prompt, images = [], json = true) {
 
   let lastError = null;
 
-  for (let modelIndex = 0; modelIndex < models.length; modelIndex += 1) {
-    const model = models[modelIndex];
+  for (const model of models) {
+    const maxAttempts = 2;
 
-    // One attempt per model. If the primary fails temporarily,
-    // move to the fallback instead of spending another full timeout.
-    const attempts = 1;
-
-    for (let attempt = 0; attempt < attempts; attempt += 1) {
+    for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
       try {
         console.info(
-          `[Sketchling] ${model}: attempt ${attempt + 1}/${attempts}`
+          `[Sketchling] ${model}: attempt ${attempt}/${maxAttempts}`
         );
 
         const config = {
@@ -195,7 +193,6 @@ async function askGemini(prompt, images = [], json = true) {
 
           httpOptions: {
             timeout: GEMINI_TIMEOUT_MS,
-
             retryOptions: {
               attempts: 1,
             },
@@ -237,7 +234,7 @@ async function askGemini(prompt, images = [], json = true) {
         const retryable = isRetryableGeminiError(error);
 
         console.error(
-          `[Sketchling] Request failed: model=${model}, status=${status || "unknown"}`,
+          `[Sketchling] Request failed: model=${model}, attempt=${attempt}/${maxAttempts}, status=${status || "unknown"}`,
           error?.message || error
         );
 
@@ -245,7 +242,17 @@ async function askGemini(prompt, images = [], json = true) {
           throw error;
         }
 
-        // A failed primary model moves directly to the fallback.
+        if (attempt < maxAttempts && retryable) {
+          const delay = 1500 * (2 ** (attempt - 1));
+
+          console.info(
+            `[Sketchling] Retrying ${model} in ${delay}ms`
+          );
+
+          await wait(delay);
+          continue;
+        }
+
         break;
       }
     }
