@@ -2,7 +2,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Sketchling from "../engine/Sketchling";
-import BackButton from "../components/BackButton";
 import {
   generateArtworkGuide,
   checkStepReadiness,
@@ -590,9 +589,8 @@ export default function ArtworkGuide() {
     <main className="ag-shell">
       <header className="ag-header">
         <div>
-          <div className="drawing-compare-back-row">
-            <BackButton />
-          </div>
+          {/* Duplicate BackButton removed.
+              The upper page-level Back button is retained. */}
 
           <span className="ag-eyebrow">ART MENTOR STUDIO</span>
 
