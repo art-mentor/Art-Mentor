@@ -148,10 +148,10 @@ function wait(ms) {
 }
 
 // ============================================================
-// GEMINI REQUEST WITH RETRIES AND FALLBACK
+// GEMINI REQUEST WITH CONFIGURABLE RETRIES AND FALLBACK
 // ============================================================
 
-async function askGemini(prompt, images = [], json = true) {
+async function askGemini(prompt, images = [], json = true, options = {}) {
   const parts = [{ text: prompt }];
 
   for (const image of images.filter(Boolean)) {
@@ -177,11 +177,19 @@ async function askGemini(prompt, images = [], json = true) {
     throw error;
   }
 
+  const maxAttempts = Math.max(
+    1,
+    Number(options.maxAttempts) || 2
+  );
+
+  const timeoutMs = Math.max(
+    10000,
+    Number(options.timeoutMs) || GEMINI_TIMEOUT_MS
+  );
+
   let lastError = null;
 
   for (const model of models) {
-    const maxAttempts = 2;
-
     for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
       try {
         console.info(
@@ -189,10 +197,10 @@ async function askGemini(prompt, images = [], json = true) {
         );
 
         const config = {
-          temperature: 0.35,
+          temperature: options.temperature ?? 0.35,
 
           httpOptions: {
-            timeout: GEMINI_TIMEOUT_MS,
+            timeout: timeoutMs,
             retryOptions: {
               attempts: 1,
             },
@@ -201,6 +209,10 @@ async function askGemini(prompt, images = [], json = true) {
 
         if (json) {
           config.responseMimeType = "application/json";
+        }
+
+        if (options.maxOutputTokens) {
+          config.maxOutputTokens = options.maxOutputTokens;
         }
 
         const result = await ai.models.generateContent({
@@ -705,6 +717,7 @@ Confidence is an integer from 0 to 100. Do not give a grade.
 
       const focus = context.primaryFocus || "overall";
       const hasPreviousVersion = Boolean(previousDrawing);
+
       const previousVersionNumber =
         Number(context.previousVersionNumber) || 1;
 
@@ -736,9 +749,15 @@ biggest difference first. Give 3–5 ranked corrections.`
       const previousReview = context.previousReview
         ? {
             summary: context.previousReview.summary || "",
-            strengths: safeArray(context.previousReview.strengths).slice(0, 4),
-            priorities: safeArray(context.previousReview.priorities).slice(0, 5),
-            nextSteps: safeArray(context.previousReview.nextSteps).slice(0, 4),
+            strengths: safeArray(
+              context.previousReview.strengths
+            ).slice(0, 4),
+            priorities: safeArray(
+              context.previousReview.priorities
+            ).slice(0, 5),
+            nextSteps: safeArray(
+              context.previousReview.nextSteps
+            ).slice(0, 4),
           }
         : null;
 
@@ -834,7 +853,12 @@ Keep the response focused on the selected mode. Do not add a score.
         : [reference, drawing];
 
       const review = parseGeminiJSON(
-        await askGemini(prompt, comparisonImages)
+        await askGemini(prompt, comparisonImages, true, {
+          maxAttempts: 1,
+          timeoutMs: 45000,
+          maxOutputTokens: 1800,
+          temperature: 0.25,
+        })
       );
 
       if (
@@ -853,8 +877,12 @@ Keep the response focused on the selected mode. Do not add a score.
       review.priorities = safeArray(review.priorities);
       review.nextSteps = safeArray(review.nextSteps);
       review.progression = {
-        noticedChanges: safeArray(review.progression?.noticedChanges),
-        stillToWorkOn: safeArray(review.progression?.stillToWorkOn),
+        noticedChanges: safeArray(
+          review.progression?.noticedChanges
+        ),
+        stillToWorkOn: safeArray(
+          review.progression?.stillToWorkOn
+        ),
       };
 
       return res.json({ success: true, mode, review });
