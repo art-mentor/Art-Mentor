@@ -1,4 +1,7 @@
-const API_URL = "/api/mentor";
+
+import { MENTOR_API_URL } from "./apiConfig";
+
+const API_URL = MENTOR_API_URL;
 const MAX_ANALYSIS_SIDE = 1440;
 const WEBP_QUALITY = 0.86;
 
@@ -46,6 +49,7 @@ async function prepareImageForAnalysis(dataUrl) {
 
   try {
     const image = await loadImage(dataUrl);
+
     const longestSide = Math.max(
       image.naturalWidth,
       image.naturalHeight
@@ -61,16 +65,19 @@ async function prepareImageForAnalysis(dataUrl) {
     const scale = Math.min(1, MAX_ANALYSIS_SIDE / longestSide);
 
     const canvas = document.createElement("canvas");
+
     canvas.width = Math.max(
       1,
       Math.round(image.naturalWidth * scale)
     );
+
     canvas.height = Math.max(
       1,
       Math.round(image.naturalHeight * scale)
     );
 
     const context = canvas.getContext("2d");
+
     if (!context) return dataUrl;
 
     context.drawImage(
@@ -159,6 +166,7 @@ export async function compareReferenceArtwork(
   }
 
   const responseText = await response.text();
+
   let data;
 
   try {
@@ -187,20 +195,26 @@ export async function compareReferenceArtwork(
 
   return {
     summary: review.summary,
+
     strengths: Array.isArray(review.strengths)
       ? review.strengths
       : [],
+
     priorities: review.priorities,
+
     why: typeof review.why === "string" ? review.why : "",
+
     nextSteps: Array.isArray(review.nextSteps)
       ? review.nextSteps
       : [],
+
     progression: {
       noticedChanges: Array.isArray(
         review.progression?.noticedChanges
       )
         ? review.progression.noticedChanges
         : [],
+
       stillToWorkOn: Array.isArray(
         review.progression?.stillToWorkOn
       )
